@@ -1,6 +1,6 @@
 import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../api/axios"; 
-import { useNavigate } from "react-router-dom";
 
 const Register = () => {
   const [username, setUsername] = useState("");
@@ -36,11 +36,11 @@ const Register = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-20 p-6 border rounded shadow">
-      <h2 className="text-2xl font-bold mb-4 text-center">Register</h2>
+    <div className="max-w-md p-6 mx-auto mt-20 border rounded shadow">
+      <h2 className="mb-4 text-2xl font-bold text-center">Register</h2>
 
-      {error && <p className="text-red-500 mb-3">{error}</p>}
-      {success && <p className="text-green-500 mb-3">{success}</p>}
+      {error && <p className="mb-3 text-red-500">{error}</p>}
+      {success && <p className="mb-3 text-green-500">{success}</p>}
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <input
@@ -61,11 +61,19 @@ const Register = () => {
 
         <button
           type="submit"
-          className="bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
+          className="p-2 text-white bg-blue-500 rounded hover:bg-blue-600"
         >
           Register
         </button>
       </form>
+
+      {/* Login link */}
+      <p className="mt-4 text-sm text-center">
+        Already have an account?{" "}
+        <Link to="/login" className="text-blue-500 hover:underline">
+          Login
+        </Link>
+      </p>
     </div>
   );
 };
